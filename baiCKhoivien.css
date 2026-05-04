@@ -1,0 +1,572 @@
+/* --- RESET & CHUNG --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* --- TỔNG THỂ HEADER --- */
+header {
+    background: #fff;
+    position: sticky; /* Giúp header đi theo khi cuộn trang */
+    top: 0;
+    z-index: 1050; /* Đảm bảo luôn nằm trên các thành phần khác */
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Đổ bóng nhẹ cho chuyên nghiệp */
+}
+/* --- HÀNG TRÊN: LOGO & TÌM KIẾM --- */
+.top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Đẩy cụm logo-search sang trái và user-actions sang phải */
+    padding: 12px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+/* THÊM MỚI: Nhóm này giúp logo và search sát nhau */
+.logo-search-group {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* CHỈNH SỐ NÀY: Càng nhỏ thì thanh tìm kiếm càng sát logo */
+    flex-grow: 1; /* Để nhóm này chiếm không gian bên trái */
+}
+.logo img {
+    height: 48px;
+    display: block; /* Xóa bỏ khoảng trống thừa dưới ảnh */
+}
+.search-bar {
+    position: relative;
+    width: 400px;
+    margin: 0; /* Đảm bảo không có margin ngoài làm xa khoảng cách */
+}
+.search-bar input {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #f1f3f5;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.search-bar input:focus {
+    background: #e9ecef;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+}
+
+.search-bar button {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #006a31;
+    font-size: 16px;
+    cursor: pointer;
+}
+/* --- HÀNH ĐỘNG NGƯỜI DÙNG --- */
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.delivery {
+    background: #f8f9fa;
+    padding: 8px 18px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    color: #006a31;
+    font-weight: 600;
+    font-size: 13px;
+    border: 1px solid #eee; /* Thêm viền mờ cho nút giao hàng */
+}
+
+.delivery img {
+    height: 25px;
+    margin-right: 10px;
+}
+
+.icon-item {
+    font-size: 20px;
+    cursor: pointer;
+    color: #006a31; /* Đổi sang màu xanh đặc trưng */
+    margin-left: 5px;
+}
+/* --- THANH MENU ĐIỀU HƯỚNG --- */
+.main-nav {
+    border-top: 1px solid #f8f9fa;
+    background: #fff;
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav ul li a {
+    display: block;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase; /* Chữ hoa toàn bộ giống mẫu */
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* Hiệu ứng gạch chân khi hover */
+.main-nav ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #006a31;
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+.main-nav ul li:hover > a {
+    color: #006a31;
+}
+
+.main-nav ul li:hover > a::after {
+    width: 40px;
+}
+/* --- MEGA MENU DROPDOWN --- */
+
+/* 1. Căn chỉnh vị trí menu cha */
+.main-nav ul li {
+    position: relative; /* Làm gốc tọa độ cho dropdown */
+}
+
+/* 2. Khung nội dung Dropdown */
+.dropdown-content {
+    display: none; /* Ẩn mặc định */
+    position: absolute;
+    top: 100%; /* Xuất hiện ngay dưới thanh menu */
+    left: 50%;
+    transform: translateX(-50%); /* Căn giữa so với menu cha */
+    background-color: #fff;
+    min-width: 500px; /* Độ rộng tối thiểu cho nhiều cột */
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    padding: 20px;
+    z-index: 1200;
+    border-top: 3px solid #006a31; /* Đường kẻ xanh đặc trưng của Phúc Long */
+    
+    /* Hiển thị các cột bên trong */
+    display: flex; 
+    gap: 40px; /* Khoảng cách giữa các cột */
+    visibility: hidden; /* Dùng kết hợp với opacity để làm hiệu ứng mượt */
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+/* Hiện dropdown khi hover */
+.has-dropdown:hover .dropdown-content {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    top: 100%; 
+}
+
+/* 3. Định dạng từng cột (Column) */
+.dropdown-content .column {
+    flex: 1; /* Chia đều không gian cho các cột */
+    min-width: 150px;
+    text-align: left;
+}
+
+.dropdown-content h3 {
+    font-size: 14px;
+    color: #006a31;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.dropdown-content a {
+    display: block !important; /* Bắt buộc xuống dòng từng mục */
+    padding: 8px 0 !important;
+    color: #555 !important;
+    font-size: 13px !important;
+    font-weight: normal !important;
+    text-transform: none !important;
+    transition: 0.2s;
+}
+
+.dropdown-content a:hover {
+    color: #006a31 !important;
+    padding-left: 5px !important; /* Hiệu ứng đẩy nhẹ khi hover */
+}
+
+/* 4. Trường hợp đặc biệt: Dropdown chỉ có 1 cột (như phần Hội Viên) */
+.single-column {
+    min-width: 250px !important;
+}
+
+/* Fix lỗi cho item cuối cùng không bị tràn màn hình */
+.last-item .dropdown-content {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+.column h3 {
+    font-size: 14px;
+    color: #006a31;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 5px;
+}
+
+.column a {
+    padding: 8px 0 !important;
+    font-size: 13.5px !important;
+    color: #666 !important;
+}
+/* --- BOOTSTRAP CAROUSEL CUSTOM (Tùy chọn) --- */
+/* Custom chấm tròn */
+.carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.carousel-indicators .active {
+    background-color: #006a31;
+}
+
+/* Utility */
+.mt-3 { margin-top: 15px; }
+/* Chia 5 cột cho hàng sản phẩm */
+@media (min-width: 992px) {
+    .col-lg-2-4 {
+        flex: 0 0 auto;
+        width: 20%; /* 5 cột = 100% / 5 */
+    }
+}
+/* Floating Icons */
+.floating-icons {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cart-float {
+    background: #006a31;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    position: relative;
+    cursor: pointer;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    font-size: 11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.zalo-float img {
+    width: 50px;
+    cursor: pointer;
+}
+
+
+/* Định nghĩa khung chung cho cả 2 bên */
+.faq-card-box {
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 15px; /* Bo góc tròn đều cả 2 khung */
+    height: 100%; /* Đảm bảo khung sidebar cao bằng khung nội dung nếu cần */
+}
+
+/* Màu xanh đặc trưng */
+.text-success-pl {
+    color: #006a31 !important;
+}
+
+/* Sidebar List */
+.sidebar-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f9f9f9;
+}
+.sidebar-list li:last-child {
+    border-bottom: none;
+}
+.sidebar-list li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    display: flex;
+    line-height: 1.4;
+}
+.sidebar-list li.active a, .sidebar-list li a:hover {
+    color: #006a31;
+    font-weight: 600;
+}
+.sidebar-list li::before {
+    content: "•";
+    color: #006a31;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* Divider trang trí */
+.leaf-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.leaf-divider .line {
+    height: 1px;
+    width: 60px;
+    background-color: #ddd;
+}
+
+/* Tabs */
+.faq-tabs .nav-link {
+    border: none !important;
+    color: #888;
+    font-weight: bold;
+    font-size: 15px;
+    padding-bottom: 15px;
+    text-transform: uppercase;
+}
+.faq-tabs .nav-link.active {
+    background: transparent !important;
+    color: #333 !important;
+    border-bottom: 3px solid #006a31 !important;
+}
+
+/* Breadcrumb */
+.custom-breadcrumb .breadcrumb-item a {
+    color: #006a31;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+
+/* --- FOOTER PHÚC LONG --- */
+.footer-phuclong {
+    background-color: #006a31; /* Màu xanh đậm đặc trưng */
+    font-family: 'Arial', sans-serif;
+}
+
+.footer-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+.footer-phuclong p {
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.copyright-bar {
+    background-color: #005a2a; /* Màu tối hơn một chút cho dải dưới cùng */
+}
+
+.social-icons i {
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.social-icons i:hover {
+    transform: scale(1.2);
+}
+
+/* --- TỐI ƯU GIAO DIỆN MOBILE (Dưới 768px) --- */
+@media (max-width: 768px) {
+    
+    /* 1. Header gọn gàng */
+    .top-nav {
+        flex-wrap: wrap; /* Cho phép rớt dòng */
+        padding: 10px 15px;
+        gap: 8px;
+    }
+
+    .logo-search-group {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .logo img {
+        height: 35px; /* Thu nhỏ logo trên mobile */
+    }
+
+    /* Đưa thanh search xuống dòng riêng và chiếm 100% width */
+    .search-bar {
+        width: 100% !important;
+        order: 3; 
+    }
+
+    .search-bar input {
+        padding: 8px 15px;
+    }
+
+    /* 2. Menu chính dạng vuốt trượt ngang (giống App) */
+    .main-nav {
+        overflow-x: auto; /* Cho phép cuộn ngang */
+        white-space: nowrap; /* Không cho chữ xuống dòng */
+        -webkit-overflow-scrolling: touch; /* Cuộn mượt trên iPhone */
+        background: #fff;
+        border-bottom: 2px solid #f1f1f1;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none; /* Ẩn thanh cuộn cho đẹp */
+    }
+
+    .main-nav ul {
+        justify-content: flex-start !important;
+        padding: 0 10px;
+    }
+
+    .main-nav ul li a {
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+    .main-nav ul li a::after {
+        bottom: 5px; /* Chỉnh lại vạch xanh */
+    }
+
+    /* Ẩn Dropdown trên mobile vì nó làm hỏng layout, nên dùng click hoặc menu riêng (Drawer) */
+    .dropdown-content {
+        display: none !important;
+    }
+
+    /* 3. Sản phẩm chia 2 cột mỗi hàng (Quan trọng) */
+    .col-lg-2-4 {
+        width: 50% !important; /* Luôn hiện 2 sản phẩm trên 1 hàng */
+        padding: 5px; /* Giảm khoảng cách để ảnh to hơn */
+    }
+
+    .product-card {
+        border-radius: 8px;
+    }
+
+    .product-img {
+        padding: 10px;
+    }
+
+    .product-name {
+        font-size: 12px;
+        min-height: 35px;
+    }
+
+    .btn-order {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    /* 4. Tin tức cũng chia 2 cột */
+    .col-md-3 {
+        width: 50% !important;
+        padding: 5px;
+    }
+
+    .news-title {
+        font-size: 11px;
+    }
+
+    /* 5. Cửa hàng & Bản đồ */
+    .map-container img {
+        height: 300px; /* Thu nhỏ bản đồ trên đt */
+    }
+
+    .store-list-scroll {
+        max-height: 300px;
+    }
+
+    /* 6. Footer căn giữa */
+    .footer-phuclong {
+        text-align: center;
+        padding: 30px 10px;
+    }
+
+    .footer-title::after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 2px;
+        background: #fff;
+        margin: 10px auto;
+    }
+
+    .social-icons {
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    /* 7. Icon nổi nhỏ lại */
+    .floating-icons {
+        bottom: 20px;
+        right: 15px;
+    }
+
+    .cart-float, .zalo-float img {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Tối ưu riêng cho màn hình cực nhỏ (iPhone SE...) */
+@media (max-width: 375px) {
+    .product-name {
+        font-size: 11px;
+    }
+    .product-price {
+        font-size: 13px;
+    }
+}
